@@ -33,7 +33,7 @@ The eight benchmarks are the dataset [`Ki-Seki/text-stroke-seg-bench`](https://h
 
 | Stage | Step | Code |
 |---|---|---|
-| 1 | Text boxes from a small VLM, `Ki-Seki/Qwen3.5-2B-Box` | [`glyphpeel/locator`](glyphpeel/locator/README.md) |
+| 1 | Text boxes from a small VLM, `Ki-Seki/Qwen3.5-2B-Box` | [`glyphpeel/locator`](https://github.com/Ki-Seki/glyphpeel/tree/main/glyphpeel/locator) |
 | 2 | Strokes inside each box: colour clustering, refereed by two Hi-SAM maps | `glyphpeel/teacher/hisam.py`, `glyphpeel/teacher/extract.py` |
 | 3 | Tri-state labels: text, background, ignore | `glyphpeel/teacher/labels.py` |
 | 4 | Weakly supervised BiRefNet-V2 student | `glyphpeel/train.py` |
@@ -54,5 +54,5 @@ python -m glyphpeel.train --out runs/glyphpeel --data pl:train.jsonl \
 
 ## More
 
-- [`baselines/`](baselines/README.md): runners of the compared models, with the paper's settings
-- [`benchmark/`](benchmark/README.md): how the eight benchmark sets were built
+- [`baselines/`](https://github.com/Ki-Seki/glyphpeel/tree/main/baselines): runners of the compared models, with the paper's settings
+- [`benchmark/`](https://github.com/Ki-Seki/glyphpeel/tree/main/benchmark): how the eight benchmark sets were built
