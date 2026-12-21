@@ -2,7 +2,7 @@
 
     python -m benchmark.export --data bench --langs labels/first --langs-guess labels/guess --out export
     python -m benchmark.export --data bench --langs labels/first --langs-guess labels/guess --verify export
-    python -m benchmark.export --data bench --langs ... --langs-guess ... --verify Ki-Seki/text-stroke-seg-bench
+    python -m benchmark.export --data bench --langs ... --langs-guess ... --verify Ki-Seki/Union-TS
 
 --data is the root folder the builders wrote to; --langs and --langs-guess are the folders of the two language
 labelling passes (see benchmark.unify). --only hiertext/test,was_r/validation limits the run to some splits.

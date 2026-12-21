@@ -1,6 +1,6 @@
 # Benchmark sets
 
-How the eight benchmarks of [`Ki-Seki/text-stroke-seg-bench`](https://huggingface.co/datasets/Ki-Seki/text-stroke-seg-bench) were built from the official downloads. To evaluate, `python -m glyphpeel.data` is all you need; this folder is for reading the rules and rerunning them. A rebuild gives the sixteen published splits (7,421 images) in every row and column.
+How the eight benchmarks of [`Ki-Seki/Union-TS`](https://huggingface.co/datasets/Ki-Seki/Union-TS) were built from the official downloads. To evaluate, `python -m glyphpeel.data` is all you need; this folder is for reading the rules and rerunning them. A rebuild gives the sixteen published splits (7,421 images) in every row and column.
 
 ## Sets
 
@@ -71,7 +71,7 @@ A candidate is listed when it matches a test image by id or file, by a near-iden
 
 ```bash
 python -m benchmark.export --data bench --langs labels/first --langs-guess labels/guess --out export
-python -m benchmark.export --data bench --langs labels/first --langs-guess labels/guess --verify Ki-Seki/text-stroke-seg-bench
+python -m benchmark.export --data bench --langs labels/first --langs-guess labels/guess --verify Ki-Seki/Union-TS
 ```
 
 The first command writes `export/<config>/<split>-*.parquet` in the published schema. The second compares the built sets with the dataset on the Hub; `--verify export` does the same with the local files.

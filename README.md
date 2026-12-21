@@ -27,7 +27,7 @@ python -m glyphpeel.infer --model Ki-Seki/GlyphPeel --manifest bench/hiertext/te
 python -m glyphpeel.evaluate --set hiertext=bench/hiertext/test.jsonl --pred glyphpeel=preds/{set}/glyphpeel
 ```
 
-The eight benchmarks are the dataset [`Ki-Seki/text-stroke-seg-bench`](https://huggingface.co/datasets/Ki-Seki/text-stroke-seg-bench). It is gated: accept its terms on its page and run `hf auth login` once.
+The eight benchmarks are the dataset [`Ki-Seki/Union-TS`](https://huggingface.co/datasets/Ki-Seki/Union-TS). It is gated: accept its terms on its page and run `hf auth login` once.
 
 ## Train
 

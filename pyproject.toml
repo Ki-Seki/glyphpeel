@@ -36,7 +36,7 @@ test = ["pytest"]
 [project.urls]
 Repository = "https://github.com/Ki-Seki/glyphpeel"
 Models = "https://huggingface.co/Ki-Seki/GlyphPeel"
-Benchmark = "https://huggingface.co/datasets/Ki-Seki/text-stroke-seg-bench"
+Benchmark = "https://huggingface.co/datasets/Ki-Seki/Union-TS"
 
 [tool.setuptools.packages.find]
 include = ["glyphpeel*"]

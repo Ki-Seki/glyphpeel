@@ -2,7 +2,7 @@
 
     python -m glyphpeel.data --config hiertext --split test --out bench
 
-The eight benchmarks are published in one schema as the Hugging Face dataset Ki-Seki/text-stroke-seg-bench
+The eight benchmarks are published in one schema as the Hugging Face dataset Ki-Seki/Union-TS
 (configs hiertext, was_r, textlogo3k, icdar13_fst, coco_ts, mlt_s, crello, mld_ts; splits test and validation).
 The dataset is gated: accept its terms on its page and log in (hf auth login) before the first download.
 A split is written as
@@ -22,7 +22,7 @@ import numpy as np
 
 from .io import file_name, save_mask
 
-REPO = "Ki-Seki/text-stroke-seg-bench"
+REPO = "Ki-Seki/Union-TS"
 CONFIGS = ("hiertext", "was_r", "textlogo3k", "icdar13_fst", "coco_ts", "mlt_s", "crello", "mld_ts")
 SPLITS = ("test", "validation")
 
