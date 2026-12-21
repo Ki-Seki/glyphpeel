@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glyphpeel"
+version = "0.1.0"
+description = "Pixel-level text segmentation distilled from a box-conditioned teacher pipeline"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Shichao Song" }]
+keywords = ["text segmentation", "scene text", "graphic design", "weak supervision"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pillow",
+    "opencv-python-headless",
+    "torch",
+    "transformers",
+    "safetensors",
+    "huggingface_hub",
+    "timm",      # used by the BiRefNet-V2 remote code
+    "einops",
+]
+
+[project.optional-dependencies]
+data = ["datasets"]                               # benchmark sets from the Hub
+locator = ["datasets", "accelerate", "scipy"]      # training and scoring the box locator
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/Ki-Seki/glyphpeel"
+Models = "https://huggingface.co/Ki-Seki/GlyphPeel"
+Benchmark = "https://huggingface.co/datasets/Ki-Seki/text-stroke-seg-bench"
+
+[tool.setuptools.packages.find]
+include = ["glyphpeel*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+src = [".", "baselines"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
