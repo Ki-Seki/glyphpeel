@@ -60,21 +60,22 @@ def main():
     ap.add_argument("--image", nargs="*", default=[], help="image files, instead of a manifest")
     ap.add_argument("--out", required=True)
     ap.add_argument("--prob", action="store_true", help="also write the probability maps to OUT/prob")
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", help="cuda or cpu; by default the GPU when there is one")
     a = ap.parse_args()
     rows = read_manifest(a.manifest) if a.manifest else []
     rows += [{"id": os.path.splitext(os.path.basename(p))[0], "image": p} for p in a.image]
     os.makedirs(os.path.join(a.out, "prob") if a.prob else a.out, exist_ok=True)
     model = load_model(a.model, a.checkpoint, a.device)
+    on_gpu = next(model.parameters()).is_cuda
     seconds = []
     for r in rows:
         name = file_name(r["id"])
         image = Image.open(r["image"]).convert("RGB")
-        if a.device.startswith("cuda"):
+        if on_gpu:
             torch.cuda.synchronize()
         t = time.time()
         p = predict(model, image)
-        if a.device.startswith("cuda"):
+        if on_gpu:
             torch.cuda.synchronize()
         seconds.append(time.time() - t)
         Image.fromarray(((p > 0.5) * 255).astype(np.uint8)).save(os.path.join(a.out, name))

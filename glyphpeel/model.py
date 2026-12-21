@@ -44,8 +44,11 @@ def freeze_backbone(model, unfreeze_last_n=6):
                 p.requires_grad = False
 
 
-def load_model(base, checkpoint=None, device="cuda", train=False, unfreeze_last_n=6):
-    """Build the network from `base`, then load a training checkpoint ({"model": state_dict}) if one is given."""
+def load_model(base, checkpoint=None, device=None, train=False, unfreeze_last_n=6):
+    """Build the network from `base`, then load a training checkpoint ({"model": state_dict}) if one is given.
+
+    Without `device` the model goes to the GPU when there is one, else to the CPU.
+    """
     config = AutoConfig.from_pretrained(base, trust_remote_code=True)
     # from_config + load_state_dict rather than from_pretrained: transformers renames keys containing "gamma"
     # when it loads weights, which breaks the backbone's layer-scale parameters.
@@ -57,7 +60,7 @@ def load_model(base, checkpoint=None, device="cuda", train=False, unfreeze_last_
     if checkpoint:
         state = torch.load(checkpoint, map_location="cpu", weights_only=False)["model"]
         model.load_state_dict(state, strict=True)
-    model = model.float().to(device)
+    model = model.float().to(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     if train:
         freeze_backbone(model, unfreeze_last_n)
     model.train(train)
