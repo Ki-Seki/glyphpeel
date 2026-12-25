@@ -1,6 +1,6 @@
 # GlyphPeel
 
-Pixel-level text segmentation: an image in, a mask of its text strokes out. One model for photos, documents, posters and designs, trained without a single hand-drawn stroke: a teacher pipeline labels 80,000 images from their text boxes, and a BiRefNet-V2 student learns from the labels.
+Pixel-level text segmentation: an image in, a mask of its text strokes out. One model for photos, documents, posters and designs, trained without any new stroke annotation: a teacher pipeline labels 80,000 images from their text boxes, and a BiRefNet-V2 student learns from the labels.
 
 | 8 test sets, 5,897 images | Mean fgIoU | F-score | Word miss |
 |---|---:|---:|---:|
